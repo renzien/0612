@@ -1,0 +1,129 @@
+:root {
+    --primary-blue: #A7C7E7;
+    --dark-blue: #5b8ab5;
+    --bg-white: #FFFFFF;
+    --bg-soft: #F0F8FF;
+    --text-color: #4a4a4a;
+    --shadow-color: rgba(167, 199, 231, 0.4);
+    --envelope-color: #89CFF0;
+    --envelope-dark: #7ab8d9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--bg-white); color: var(--text-color); overflow-x: hidden; }
+
+/* --- NAVBAR --- */
+nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; position: absolute; width: 100%; top: 0; z-index: 10; }
+.logo { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--dark-blue); }
+.nav-links a { text-decoration: none; color: var(--text-color); margin-left: 20px; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--primary-blue); }
+
+/* --- HERO SECTION --- */
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 0 10%; position: relative; padding-top: 60px; perspective: 1000px; }
+.hero-text { flex: 1; z-index: 5; max-width: 500px; }
+.hero-text h1 { font-family: 'Fredoka', sans-serif; font-size: 4rem; line-height: 1.1; color: var(--dark-blue); margin-bottom: 20px; }
+.hero-text p { font-size: 1.1rem; color: #777; margin-bottom: 30px; line-height: 1.6; }
+
+/* --- ENVELOPE (CSS Only) --- */
+.envelope-area { position: relative; display: inline-block; margin-top: 20px; width: 120px; height: 80px; }
+.css-envelope-wrapper { position: relative; width: 100%; height: 100%; cursor: pointer; animation: wiggle 3s ease-in-out infinite; transform-style: preserve-3d; }
+.css-envelope-wrapper:hover { animation: none; transform: scale(1.05); }
+.envelope-back { position: absolute; bottom: 0; width: 100%; height: 100%; background: var(--envelope-dark); border-radius: 5px; }
+.envelope-paper-preview { position: absolute; bottom: 10px; left: 10px; right: 10px; top: 10px; background: white; border-radius: 3px; z-index: 1; }
+.envelope-body { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 50px solid var(--envelope-color); z-index: 2; border-radius: 0 0 5px 5px; }
+.envelope-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-top: 45px solid var(--envelope-dark); transform-origin: top; z-index: 3; border-radius: 5px 5px 0 0; transition: transform 0.4s; }
+.css-envelope-wrapper:hover .envelope-flap { transform: rotateX(20deg); }
+@keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 5%, 15% { transform: rotate(-5deg); } 10%, 20% { transform: rotate(5deg); } 25% { transform: rotate(0deg); } }
+
+/* --- HINT ARROW --- */
+.arrow-hint { position: absolute; top: 120%; left: 50%; transform: translateX(-50%); font-size: 0.9rem; color: var(--dark-blue); font-weight: bold; white-space: nowrap; opacity: 0; visibility: hidden; transition: all 0.5s ease; background: rgba(255, 255, 255, 0.9); padding: 5px 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.arrow-hint.show { opacity: 1; visibility: visible; animation: floatHint 1.5s ease-in-out infinite; }
+@keyframes floatHint { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(5px); } }
+
+/* --- VISUAL KANAN (3D PHOTO CAROUSEL BESAR) --- */
+.hero-visual {
+    flex: 1;
+    position: relative;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-scene {
+    width: 340px;  /* Diperbesar dari 200px */
+    height: 240px; /* Diperbesar dari 150px */
+    position: relative;
+    perspective: 1200px; /* Perspektif ditambah dikit biar ga terlalu 'fish-eye' */
+    z-index: 5;
+}
+
+.carousel {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+.carousel-item {
+    position: absolute;
+    width: 300px;  /* Diperbesar dari 180px */
+    height: 200px; /* Diperbesar dari 130px */
+    left: 20px;    /* Adjusted centering */
+    top: 20px;     /* Adjusted centering */
+    background: rgba(255,255,255,0.9);
+    border: 8px solid white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Shadow lebih deep */
+    border-radius: 12px;
+    overflow: hidden;
+    backface-visibility: hidden; 
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Posisi Awal Foto (Melingkar Besar) */
+/* TranslateZ harus lebih besar karena elemennya melebar */
+/* Radius ~ Width / (2 * tan(180/n)) */
+.item-1 { transform: rotateY(0deg) translateZ(320px); }
+.item-2 { transform: rotateY(72deg) translateZ(320px); }
+.item-3 { transform: rotateY(144deg) translateZ(320px); }
+.item-4 { transform: rotateY(216deg) translateZ(320px); }
+.item-5 { transform: rotateY(288deg) translateZ(320px); }
+
+
+/* --- MODAL SURAT --- */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; z-index: 100; }
+.modal.active { opacity: 1; visibility: visible; }
+.modal-overlay { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px); }
+.modal-content { background: #fff; background-image: radial-gradient(#f0f0f0 1px, transparent 1px); background-size: 20px 20px; padding: 40px; border-radius: 10px; max-width: 500px; width: 90%; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2); font-family: 'Handlee', cursive; transform: scale(0.5); opacity: 0; }
+.btn-primary { display: inline-block; padding: 12px 30px; background-color: var(--primary-blue); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; box-shadow: 0 5px 15px var(--shadow-color); border: none; cursor: pointer; margin-top: 20px; transition: 0.3s; font-family: 'Poppins', sans-serif; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px var(--shadow-color); background-color: var(--dark-blue); }
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #aaa; font-family: sans-serif; }
+
+/* --- WAVE DIVIDER --- */
+.custom-shape-divider-bottom { position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+.custom-shape-divider-bottom svg { position: relative; display: block; width: calc(100% + 1.3px); height: 150px; }
+.custom-shape-divider-bottom .shape-fill { fill: var(--bg-soft); }
+
+/* --- SECTION HADIAH --- */
+.gift-section { background-color: var(--bg-soft); min-height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 50px 20px; position: relative; }
+.gift-title { font-family: 'Fredoka', sans-serif; font-size: 2.5rem; color: var(--dark-blue); margin-bottom: 30px; text-align: center; }
+.scratch-container { position: relative; width: 300px; height: 150px; background: white; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; user-select: none; }
+.secret-code { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; background: radial-gradient(circle, #fff 0%, #f0f8ff 100%); }
+.secret-code span { font-size: 1.5rem; font-weight: bold; color: var(--dark-blue); letter-spacing: 2px; background: #e3f2fd; padding: 5px 15px; border-radius: 5px; margin-top: 5px; }
+canvas { position: absolute; top: 0; left: 0; z-index: 2; cursor: crosshair; }
+
+/* --- ANIMATIONS UTILS --- */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; justify-content: center; }
+    .hero-text { margin-top: 50px; order: 1; }
+    .hero-visual { order: 2; height: 300px; width: 100%; transform: scale(0.7); } /* Scale down carousel di mobile */
+    .hero-text h1 { font-size: 2.5rem; }
+}

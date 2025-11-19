@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Pharaodra!</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600;700&family=Handlee&display=swap" rel="stylesheet">
+    
+    <!-- Link ke CSS Eksternal -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- ANIME.JS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Pharaodra's Day</div>
+        <div class="nav-links">
+            <a href="#" onclick="location.reload()">Home</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <!-- Kolom Kiri: Teks & Amplop -->
+        <div class="hero-text">
+            <h1>Happy Birthday<br>Pharaodra!</h1>
+            <p>Semoga harimu penuh warna, tawa, dan kebahagiaan. Ada pesan spesial dan hadiah kecil buat kamu.</p>
+            
+            <!-- AREA AMPLOP CSS -->
+            <div class="envelope-area">
+                <div class="css-envelope-wrapper" id="heroEnvelope" onclick="animateOpenLetter()">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-paper-preview"></div>
+                    <div class="envelope-body"></div>
+                    <div class="envelope-flap" id="heroFlap"></div>
+                </div>
+
+                <!-- Panah Petunjuk -->
+                <div class="arrow-hint" id="arrowHint">
+                    <span>☝️</span> Klik suratnya!
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Visual -->
+        <div class="hero-visual">
+            
+            <!-- 3D PHOTO CAROUSEL (UKURAN LEBIH BESAR) -->
+            <div class="carousel-scene">
+                <div class="carousel">
+                    <!-- 5 Foto Kolase -->
+                    <div class="carousel-item item-1"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Foto 1"></div>
+                    <div class="carousel-item item-2"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Foto 2"></div>
+                    <div class="carousel-item item-3"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Foto 3"></div>
+                    <div class="carousel-item item-4"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Foto 4"></div>
+                    <div class="carousel-item item-5"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80" alt="Foto 5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SVG Wave Divider -->
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Modal Surat -->
+    <div class="modal" id="letterModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content" id="modalContent">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>💌 Dear Pharaodra,</h2>
+            <br>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Semoga di umur yang baru ini kamu makin bahagia dan sukses!
+            </p>
+            <p><strong>Tapi tunggu dulu... ada satu hadiah lagi di bawah!</strong></p>
+            <button class="btn-primary" onclick="goToGift()">Lihat Hadiah 👇</button>
+        </div>
+    </div>
+
+    <!-- Section Hadiah -->
+    <div class="gift-section" id="giftSection">
+        <h2 class="gift-title">Gosok untuk Lihat Kodenya! ✨</h2>
+        
+        <div class="scratch-container" id="scratchCard">
+            <div class="secret-code">
+                <p>Kode Hadiah Kamu:</p>
+                <span>123-456-789</span>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p style="color: #888; font-size: 0.9rem; margin-top: 10px;">*Gosok pakai mouse atau jari</p>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
